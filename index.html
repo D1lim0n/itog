@@ -153,23 +153,9 @@ h1{font-size:clamp(27px,3.6vw,40px)}
 .name{font:500 13.5px/1.3 var(--serif);padding:6px 11px;border-radius:8px;background:var(--bg-soft);border:1px solid var(--line);color:var(--ink)}
 
 /* artwork */
-.art{display:block;width:100%;height:auto;background:var(--bg-soft)}
-.art .bg{fill:var(--bg-soft)}
-.art .sun{fill:var(--accent)}
-.art .ring{fill:none;stroke:var(--accent);stroke-width:1;opacity:.35}
-.art .far{fill:var(--ink);opacity:.07}
-.art .mid{fill:var(--ink);opacity:.16}
-.art .near{fill:var(--ink);opacity:.82}
-.art .paper{fill:var(--card)}
-.art .line{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round}
-.art .thin{fill:none;stroke:var(--ink);stroke-width:.8;opacity:.5;stroke-linecap:round}
-.art .acc{fill:var(--accent)}
-.art .accl{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.art .soft{fill:var(--accent);opacity:.22}
-.art .wave{fill:none;stroke:var(--card);stroke-width:1.1;opacity:.4}
-.art .grain{opacity:.14}
+.art{display:block;width:100%;aspect-ratio:320/200;object-fit:cover;object-position:50% 50%;background:var(--bg-soft)}
 .thumb{width:56px;height:40px;border-radius:8px;overflow:hidden;flex:none;border:1px solid var(--line);background:var(--bg-soft)}
-.thumb .art{height:100%}
+.thumb .art{height:100%;aspect-ratio:auto}
 .hero-art{position:relative;display:block;width:100%;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg-soft);box-shadow:var(--sh);padding:0}
 .hero-art .art{transition:transform .4s ease}
 .hero-art:hover .art{transform:scale(1.03)}
@@ -200,7 +186,7 @@ h1{font-size:clamp(27px,3.6vw,40px)}
 .alb-thumbs button{width:58px;height:42px;flex:none;border-radius:7px;overflow:hidden;border:1px solid var(--line);opacity:.55;transition:.15s}
 .alb-thumbs button:hover{opacity:.85}
 .alb-thumbs button[aria-current=true]{opacity:1;border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
-.alb-thumbs .art{height:100%}
+.alb-thumbs .art{height:100%;aspect-ratio:auto}
 .hero-line{padding:13px 0;border-bottom:1px dashed var(--line)}
 .hero-line:last-child{border-bottom:0;padding-bottom:0}
 .hero-line b{font:600 16.5px/1.3 var(--serif)}
@@ -455,311 +441,43 @@ blockquote.q span{display:block;margin-top:7px;font:500 10.5px/1.5 var(--mono);l
   }
 
   /* ---------- data index ---------- */
-  /* ---------- illustration system: consistent etched plates, no external files ---------- */
-var ART_CFG = {
-  kust: ['garden', 'lilac'], granat: ['sea', 'beads'], olesya: ['forest', 'hut'],
-  blud: ['road', 'arch'], dary: ['city', 'gift'], bumazh: ['room', 'chain'],
-  utya: ['sea', 'reeds'], kalash: ['city', 'tower'], doktor: ['snow', 'lamp'],
-  taper: ['room', 'piano'], kapitan: ['steppe', 'fortress'], taras: ['steppe', 'swords'],
-  ogon: ['road', 'lights'], deti: ['city', 'ruins'], kusaka: ['snow', 'kennel'],
-  yushka: ['garden', 'bench'], pesch: ['steppe', 'hut'], sudba: ['road', 'truck'],
-  matrena: ['snow', 'stove'], izergil: ['sea', 'heart'], zayac: ['forest', 'tracks'],
-  mayak: ['sea', 'beacon'], legkoe: ['garden', 'birch'], chelkash: ['sea', 'boat'],
-  gospodin: ['sea', 'liner'], nadne: ['room', 'bunks'], vishnya: ['garden', 'blossom']
-};
-function h32(s) {
-  var h = 2166136261, i;
-  for (i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
-  return h >>> 0;
-}
-function rng(seed) {
-  var s = seed >>> 0;
-  return function () { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
-}
-function ridge(r, y, amp, seg) {
-  var d = 'M0 200 L0 ' + y.toFixed(1), x = 0, w = 320 / seg, i, ny;
-  for (i = 0; i < seg; i++) {
-    ny = y + (r() - .5) * 2 * amp;
-    d += ' Q' + (x + w / 2).toFixed(1) + ' ' + (ny - amp * r()).toFixed(1) + ' ' + (x + w).toFixed(1) + ' ' + ny.toFixed(1);
-    x += w;
+  /* ---------- artwork: public-domain paintings and photos from Wikimedia Commons ---------- */
+  var PHOTO = {
+    kust: [["https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Pyotr_Konchalovsky_Lilac%2C_Crystal_Vase_and_Basket.jpg/500px-Pyotr_Konchalovsky_Lilac%2C_Crystal_Vase_and_Basket.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Pyotr_Konchalovsky_Lilac%2C_Crystal_Vase_and_Basket.jpg/960px-Pyotr_Konchalovsky_Lilac%2C_Crystal_Vase_and_Basket.jpg"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Pyotr_Konchalovsky_Lilac_against_the_Stove.jpg/500px-Pyotr_Konchalovsky_Lilac_against_the_Stove.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Pyotr_Konchalovsky_Lilac_against_the_Stove.jpg/960px-Pyotr_Konchalovsky_Lilac_against_the_Stove.jpg"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Pyotr_Konchalovsky_Lilac_in_Two_Baskets.jpg/500px-Pyotr_Konchalovsky_Lilac_in_Two_Baskets.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Pyotr_Konchalovsky_Lilac_in_Two_Baskets.jpg/960px-Pyotr_Konchalovsky_Lilac_in_Two_Baskets.jpg"]],
+    granat: [["https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Bracelet_with_garnet_MET_SF45119.jpg/500px-Bracelet_with_garnet_MET_SF45119.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Bracelet_with_garnet_MET_SF45119.jpg/960px-Bracelet_with_garnet_MET_SF45119.jpg"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Bracelet_MET_DT241451.jpg/500px-Bracelet_MET_DT241451.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Bracelet_MET_DT241451.jpg/960px-Bracelet_MET_DT241451.jpg"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Bracelet_%28AM_71120-2%29.jpg/500px-Bracelet_%28AM_71120-2%29.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Bracelet_%28AM_71120-2%29.jpg/960px-Bracelet_%28AM_71120-2%29.jpg"]],
+    olesya: [["https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Shishkin%2C_Ivan_-_Morning_in_a_Pine_Forest.jpg/500px-Shishkin%2C_Ivan_-_Morning_in_a_Pine_Forest.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Shishkin%2C_Ivan_-_Morning_in_a_Pine_Forest.jpg/960px-Shishkin%2C_Ivan_-_Morning_in_a_Pine_Forest.jpg"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Pine_Forest_%28Ivan_Shishkin%29.jpg/500px-Pine_Forest_%28Ivan_Shishkin%29.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Pine_Forest_%28Ivan_Shishkin%29.jpg/960px-Pine_Forest_%28Ivan_Shishkin%29.jpg"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Forest_%28Shishkin%29.jpg/500px-Forest_%28Shishkin%29.jpg", "https://upload.wikimedia.org/wikipedia/commons/5/5b/Forest_%28Shishkin%29.jpg"]],
+    blud: [["https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Rembrandt_Harmensz._van_Rijn_-_The_Return_of_the_Prodigal_Son.jpg/500px-Rembrandt_Harmensz._van_Rijn_-_The_Return_of_the_Prodigal_Son.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Rembrandt_Harmensz._van_Rijn_-_The_Return_of_the_Prodigal_Son.jpg/960px-Rembrandt_Harmensz._van_Rijn_-_The_Return_of_the_Prodigal_Son.jpg"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Rembrandt_-_Rembrandt_and_Saskia_in_the_Scene_of_the_Prodigal_Son_-_Google_Art_Project.jpg/500px-Rembrandt_-_Rembrandt_and_Saskia_in_the_Scene_of_the_Prodigal_Son_-_Google_Art_Project.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Rembrandt_-_Rembrandt_and_Saskia_in_the_Scene_of_the_Prodigal_Son_-_Google_Art_Project.jpg/960px-Rembrandt_-_Rembrandt_and_Saskia_in_the_Scene_of_the_Prodigal_Son_-_Google_Art_Project.jpg"]],
+    dary: [["https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Edward_Burne-Jones_-_The_Adoration_of_the_Magi_-_Google_Art_Project.jpg/500px-Edward_Burne-Jones_-_The_Adoration_of_the_Magi_-_Google_Art_Project.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Edward_Burne-Jones_-_The_Adoration_of_the_Magi_-_Google_Art_Project.jpg/960px-Edward_Burne-Jones_-_The_Adoration_of_the_Magi_-_Google_Art_Project.jpg"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Fra_Angelico%2C_Fra_Filippo_Lippi%2C_The_Adoration_of_the_Magi.jpg/500px-Fra_Angelico%2C_Fra_Filippo_Lippi%2C_The_Adoration_of_the_Magi.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Fra_Angelico%2C_Fra_Filippo_Lippi%2C_The_Adoration_of_the_Magi.jpg/960px-Fra_Angelico%2C_Fra_Filippo_Lippi%2C_The_Adoration_of_the_Magi.jpg"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Giotto_di_Bondone_-_No._18_Scenes_from_the_Life_of_Christ_-_2._Adoration_of_the_Magi_-_WGA09195.jpg/500px-Giotto_di_Bondone_-_No._18_Scenes_from_the_Life_of_Christ_-_2._Adoration_of_the_Magi_-_WGA09195.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Giotto_di_Bondone_-_No._18_Scenes_from_the_Life_of_Christ_-_2._Adoration_of_the_Magi_-_WGA09195.jpg/960px-Giotto_di_Bondone_-_No._18_Scenes_from_the_Life_of_Christ_-_2._Adoration_of_the_Magi_-_WGA09195.jpg"]],
+    bumazh: [["https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Juletr%C3%A6_DNT-27940_original.jpg/500px-Juletr%C3%A6_DNT-27940_original.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Juletr%C3%A6_DNT-27940_original.jpg/960px-Juletr%C3%A6_DNT-27940_original.jpg"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Nyquist_School_at_Christmas%2C_Le_Ray_Township%2C_Minnesota_-_DPLA_-_5ec9188627f067bd38bc3820ca64582c.jpg/500px-Nyquist_School_at_Christmas%2C_Le_Ray_Township%2C_Minnesota_-_DPLA_-_5ec9188627f067bd38bc3820ca64582c.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Nyquist_School_at_Christmas%2C_Le_Ray_Township%2C_Minnesota_-_DPLA_-_5ec9188627f067bd38bc3820ca64582c.jpg/960px-Nyquist_School_at_Christmas%2C_Le_Ray_Township%2C_Minnesota_-_DPLA_-_5ec9188627f067bd38bc3820ca64582c.jpg"]],
+    utya: [["https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Konstantin_Kryzhitsky_DerevnyaNaBereguRechki.jpg/500px-Konstantin_Kryzhitsky_DerevnyaNaBereguRechki.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Konstantin_Kryzhitsky_DerevnyaNaBereguRechki.jpg/960px-Konstantin_Kryzhitsky_DerevnyaNaBereguRechki.jpg"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Anders_Andersen-Lundby_-_Dreng_fisker_i_en_flod.png/500px-Anders_Andersen-Lundby_-_Dreng_fisker_i_en_flod.png", "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Anders_Andersen-Lundby_-_Dreng_fisker_i_en_flod.png/960px-Anders_Andersen-Lundby_-_Dreng_fisker_i_en_flod.png"]],
+    kalash: [["https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Kalashnikov_by_Repin.jpg/500px-Kalashnikov_by_Repin.jpg", "https://upload.wikimedia.org/wikipedia/commons/3/35/Kalashnikov_by_Repin.jpg", "50% 28%"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/%D0%98%D0%9F%D0%A1%D0%A1_III_%D1%81.268%D0%B0_%D0%9F%D0%B5%D1%81%D0%BD%D1%8F.jpg/500px-%D0%98%D0%9F%D0%A1%D0%A1_III_%D1%81.268%D0%B0_%D0%9F%D0%B5%D1%81%D0%BD%D1%8F.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/%D0%98%D0%9F%D0%A1%D0%A1_III_%D1%81.268%D0%B0_%D0%9F%D0%B5%D1%81%D0%BD%D1%8F.jpg/960px-%D0%98%D0%9F%D0%A1%D0%A1_III_%D1%81.268%D0%B0_%D0%9F%D0%B5%D1%81%D0%BD%D1%8F.jpg"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Song_of_the_Merchant_Kalashnikov_%28Bilibin%29_1943_edition.jpg/500px-Song_of_the_Merchant_Kalashnikov_%28Bilibin%29_1943_edition.jpg", "https://upload.wikimedia.org/wikipedia/commons/e/eb/Song_of_the_Merchant_Kalashnikov_%28Bilibin%29_1943_edition.jpg"]],
+    doktor: [["https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Ilya_Repin_Portrait_of_the_Surgeon_Nikolay_Pirogov_1881.jpg/500px-Ilya_Repin_Portrait_of_the_Surgeon_Nikolay_Pirogov_1881.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Ilya_Repin_Portrait_of_the_Surgeon_Nikolay_Pirogov_1881.jpg/960px-Ilya_Repin_Portrait_of_the_Surgeon_Nikolay_Pirogov_1881.jpg", "50% 24%"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Repin_Pirogov.jpg/500px-Repin_Pirogov.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Repin_Pirogov.jpg/960px-Repin_Pirogov.jpg", "50% 24%"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Nikolai_Ivanovitch_Pirogov._Colour_reproduction_of_painting%2C_Wellcome_V0006597.jpg/500px-Nikolai_Ivanovitch_Pirogov._Colour_reproduction_of_painting%2C_Wellcome_V0006597.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Nikolai_Ivanovitch_Pirogov._Colour_reproduction_of_painting%2C_Wellcome_V0006597.jpg/960px-Nikolai_Ivanovitch_Pirogov._Colour_reproduction_of_painting%2C_Wellcome_V0006597.jpg", "50% 24%"]],
+    taper: [["https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Skuteczky_The_Recital_1885.jpg/500px-Skuteczky_The_Recital_1885.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Skuteczky_The_Recital_1885.jpg/960px-Skuteczky_The_Recital_1885.jpg"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Vittorio_Reggianini_-_The_Recital.jpg/500px-Vittorio_Reggianini_-_The_Recital.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Vittorio_Reggianini_-_The_Recital.jpg/960px-Vittorio_Reggianini_-_The_Recital.jpg"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Elin_Danielson-Gambogi_-_The_Piano_Player_%281907%29.jpg/500px-Elin_Danielson-Gambogi_-_The_Piano_Player_%281907%29.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Elin_Danielson-Gambogi_-_The_Piano_Player_%281907%29.jpg/960px-Elin_Danielson-Gambogi_-_The_Piano_Player_%281907%29.jpg"]],
+    kapitan: [["https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/%D0%9F%D0%B5%D1%80%D0%BE%D0%B2_%D0%A1%D1%83%D0%B4_%D0%9F%D1%83%D0%B3%D0%B0%D1%87%D0%B5%D0%B2%D0%B0_%28%D0%93%D0%98%D0%9C%29.jpg/500px-%D0%9F%D0%B5%D1%80%D0%BE%D0%B2_%D0%A1%D1%83%D0%B4_%D0%9F%D1%83%D0%B3%D0%B0%D1%87%D0%B5%D0%B2%D0%B0_%28%D0%93%D0%98%D0%9C%29.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/%D0%9F%D0%B5%D1%80%D0%BE%D0%B2_%D0%A1%D1%83%D0%B4_%D0%9F%D1%83%D0%B3%D0%B0%D1%87%D0%B5%D0%B2%D0%B0_%28%D0%93%D0%98%D0%9C%29.jpg/960px-%D0%9F%D0%B5%D1%80%D0%BE%D0%B2_%D0%A1%D1%83%D0%B4_%D0%9F%D1%83%D0%B3%D0%B0%D1%87%D0%B5%D0%B2%D0%B0_%28%D0%93%D0%98%D0%9C%29.jpg"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Assault_of_Kazan_by_Pugachev_by_Moller.jpg/500px-Assault_of_Kazan_by_Pugachev_by_Moller.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Assault_of_Kazan_by_Pugachev_by_Moller.jpg/960px-Assault_of_Kazan_by_Pugachev_by_Moller.jpg"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Yemelyan_Pugachev%2C_Execution.jpg/500px-Yemelyan_Pugachev%2C_Execution.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Yemelyan_Pugachev%2C_Execution.jpg/960px-Yemelyan_Pugachev%2C_Execution.jpg"]],
+    taras: [["https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Ilja_Jefimowitsch_Repin_-_Reply_of_the_Zaporozhian_Cossacks_-_Yorck.jpg/500px-Ilja_Jefimowitsch_Repin_-_Reply_of_the_Zaporozhian_Cossacks_-_Yorck.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Ilja_Jefimowitsch_Repin_-_Reply_of_the_Zaporozhian_Cossacks_-_Yorck.jpg/960px-Ilja_Jefimowitsch_Repin_-_Reply_of_the_Zaporozhian_Cossacks_-_Yorck.jpg"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Repin_Cossacks.jpg/500px-Repin_Cossacks.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Repin_Cossacks.jpg/960px-Repin_Cossacks.jpg"]],
+    ogon: [["https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Kuindzhi_Moonlit_night_on_the_Dnieper_1880_grm_x2.jpg/500px-Kuindzhi_Moonlit_night_on_the_Dnieper_1880_grm_x2.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Kuindzhi_Moonlit_night_on_the_Dnieper_1880_grm_x2.jpg/960px-Kuindzhi_Moonlit_night_on_the_Dnieper_1880_grm_x2.jpg"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Kuindzhi_Moon_night_at_the_Dnieper_1898_1908.jpg/500px-Kuindzhi_Moon_night_at_the_Dnieper_1898_1908.jpg", "https://upload.wikimedia.org/wikipedia/commons/8/84/Kuindzhi_Moon_night_at_the_Dnieper_1898_1908.jpg"]],
+    deti: [["https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/%D0%A2%D1%80%D0%BE%D0%B9%D0%BA%D0%B0_-_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D0%B8%D0%B9_%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D1%8C%D0%B5%D0%B2%D0%B8%D1%87_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2_%281866%29.jpg/500px-%D0%A2%D1%80%D0%BE%D0%B9%D0%BA%D0%B0_-_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D0%B8%D0%B9_%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D1%8C%D0%B5%D0%B2%D0%B8%D1%87_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2_%281866%29.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/%D0%A2%D1%80%D0%BE%D0%B9%D0%BA%D0%B0_-_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D0%B8%D0%B9_%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D1%8C%D0%B5%D0%B2%D0%B8%D1%87_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2_%281866%29.jpg/960px-%D0%A2%D1%80%D0%BE%D0%B9%D0%BA%D0%B0_-_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D0%B8%D0%B9_%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D1%8C%D0%B5%D0%B2%D0%B8%D1%87_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2_%281866%29.jpg"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/%D0%A1%D0%BF%D1%8F%D1%89%D0%B8%D0%B5_%D0%B4%D0%B5%D1%82%D0%B81.JPG/500px-%D0%A1%D0%BF%D1%8F%D1%89%D0%B8%D0%B5_%D0%B4%D0%B5%D1%82%D0%B81.JPG", "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/%D0%A1%D0%BF%D1%8F%D1%89%D0%B8%D0%B5_%D0%B4%D0%B5%D1%82%D0%B81.JPG/960px-%D0%A1%D0%BF%D1%8F%D1%89%D0%B8%D0%B5_%D0%B4%D0%B5%D1%82%D0%B81.JPG"]],
+    kusaka: [["https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Stray_dog_looking.jpg/500px-Stray_dog_looking.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Stray_dog_looking.jpg/960px-Stray_dog_looking.jpg"], "50% 30%", ["https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Goya_Dog.jpg/500px-Goya_Dog.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Goya_Dog.jpg/960px-Goya_Dog.jpg", "50% 72%"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Perro_semihundido_%28Juan_Laurent%29.jpg/500px-Perro_semihundido_%28Juan_Laurent%29.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Perro_semihundido_%28Juan_Laurent%29.jpg/960px-Perro_semihundido_%28Juan_Laurent%29.jpg"]],
+    yushka: [["https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Laughing_old_man_by_N.Argunov_%281788%2C_Russian_museum%29.jpg/500px-Laughing_old_man_by_N.Argunov_%281788%2C_Russian_museum%29.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Laughing_old_man_by_N.Argunov_%281788%2C_Russian_museum%29.jpg/960px-Laughing_old_man_by_N.Argunov_%281788%2C_Russian_museum%29.jpg", "50% 28%"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Ilya_Yefimovich_Repin_-_A_Shy_Peasant.jpg/500px-Ilya_Yefimovich_Repin_-_A_Shy_Peasant.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Ilya_Yefimovich_Repin_-_A_Shy_Peasant.jpg/960px-Ilya_Yefimovich_Repin_-_A_Shy_Peasant.jpg"]],
+    pesch: [["https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Timothy_O%27Sullivan_-_Sand_Dunes%2C_Carson_Desert%2C_Nevada_-_Google_Art_Project.jpg/500px-Timothy_O%27Sullivan_-_Sand_Dunes%2C_Carson_Desert%2C_Nevada_-_Google_Art_Project.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Timothy_O%27Sullivan_-_Sand_Dunes%2C_Carson_Desert%2C_Nevada_-_Google_Art_Project.jpg/960px-Timothy_O%27Sullivan_-_Sand_Dunes%2C_Carson_Desert%2C_Nevada_-_Google_Art_Project.jpg"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Namibia_-_Sand_dunes%2C_Namib_Desert.jpg/500px-Namibia_-_Sand_dunes%2C_Namib_Desert.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Namibia_-_Sand_dunes%2C_Namib_Desert.jpg/960px-Namibia_-_Sand_dunes%2C_Namib_Desert.jpg"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Dunes%2C_D%C3%A9sert_du_Thar.jpg/500px-Dunes%2C_D%C3%A9sert_du_Thar.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Dunes%2C_D%C3%A9sert_du_Thar.jpg/960px-Dunes%2C_D%C3%A9sert_du_Thar.jpg"]],
+    sudba: [["https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/%D0%A1%D1%8B%D0%BD_%D0%BF%D0%BE%D0%BB%D0%BA%D0%B0%2C_%D1%80%D1%8F%D0%B4%D0%BE%D0%B2%D0%BE%D0%B9_%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B9_%D0%B0%D1%80%D0%BC%D0%B8%D0%B8_%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD_%D0%97%D0%B0%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%D0%B8%D1%87_%D0%A8%D0%B0%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%2C_1943_%D0%B3%D0%BE%D0%B4.jpg/500px-%D0%A1%D1%8B%D0%BD_%D0%BF%D0%BE%D0%BB%D0%BA%D0%B0%2C_%D1%80%D1%8F%D0%B4%D0%BE%D0%B2%D0%BE%D0%B9_%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B9_%D0%B0%D1%80%D0%BC%D0%B8%D0%B8_%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD_%D0%97%D0%B0%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%D0%B8%D1%87_%D0%A8%D0%B0%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%2C_1943_%D0%B3%D0%BE%D0%B4.jpg", "https://upload.wikimedia.org/wikipedia/commons/7/77/%D0%A1%D1%8B%D0%BD_%D0%BF%D0%BE%D0%BB%D0%BA%D0%B0%2C_%D1%80%D1%8F%D0%B4%D0%BE%D0%B2%D0%BE%D0%B9_%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B9_%D0%B0%D1%80%D0%BC%D0%B8%D0%B8_%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD_%D0%97%D0%B0%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%D0%B8%D1%87_%D0%A8%D0%B0%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%2C_1943_%D0%B3%D0%BE%D0%B4.jpg", "50% 28%"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Soviet_soldier_reading_%27Pravda%27_newspaper_in_Moscow_%281941%29.png/500px-Soviet_soldier_reading_%27Pravda%27_newspaper_in_Moscow_%281941%29.png", "https://upload.wikimedia.org/wikipedia/commons/1/17/Soviet_soldier_reading_%27Pravda%27_newspaper_in_Moscow_%281941%29.png"]],
+    matrena: [["https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F_%D0%B8%D0%B7%D0%B1%D0%B0_%D0%B2_%D0%9F%D1%80%D0%BE%D0%BD%D0%B8%D0%BD%D0%BE_%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%29_%D0%B7%D0%B8%D0%BC%D0%BE%D0%B9_2022_%D0%B3.jpg/500px-%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F_%D0%B8%D0%B7%D0%B1%D0%B0_%D0%B2_%D0%9F%D1%80%D0%BE%D0%BD%D0%B8%D0%BD%D0%BE_%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%29_%D0%B7%D0%B8%D0%BC%D0%BE%D0%B9_2022_%D0%B3.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F_%D0%B8%D0%B7%D0%B1%D0%B0_%D0%B2_%D0%9F%D1%80%D0%BE%D0%BD%D0%B8%D0%BD%D0%BE_%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%29_%D0%B7%D0%B8%D0%BC%D0%BE%D0%B9_2022_%D0%B3.jpg/960px-%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F_%D0%B8%D0%B7%D0%B1%D0%B0_%D0%B2_%D0%9F%D1%80%D0%BE%D0%BD%D0%B8%D0%BD%D0%BE_%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%29_%D0%B7%D0%B8%D0%BC%D0%BE%D0%B9_2022_%D0%B3.jpg"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/%D0%94%D0%B5%D1%80%D0%B5%D0%B2%D0%BD%D1%8F_%D0%A1%D0%B0%D0%BB%D1%82%D0%B0%D0%BD%D0%B8%D1%85%D0%B0%2C_%D0%9A%D0%B8%D0%BD%D0%B5%D1%88%D0%B5%D0%BC%D1%81%D0%BA%D0%B8%D0%B9_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%2C_%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C_04.jpg/500px-%D0%94%D0%B5%D1%80%D0%B5%D0%B2%D0%BD%D1%8F_%D0%A1%D0%B0%D0%BB%D1%82%D0%B0%D0%BD%D0%B8%D1%85%D0%B0%2C_%D0%9A%D0%B8%D0%BD%D0%B5%D1%88%D0%B5%D0%BC%D1%81%D0%BA%D0%B8%D0%B9_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%2C_%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C_04.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/%D0%94%D0%B5%D1%80%D0%B5%D0%B2%D0%BD%D1%8F_%D0%A1%D0%B0%D0%BB%D1%82%D0%B0%D0%BD%D0%B8%D1%85%D0%B0%2C_%D0%9A%D0%B8%D0%BD%D0%B5%D1%88%D0%B5%D0%BC%D1%81%D0%BA%D0%B8%D0%B9_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%2C_%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C_04.jpg/960px-%D0%94%D0%B5%D1%80%D0%B5%D0%B2%D0%BD%D1%8F_%D0%A1%D0%B0%D0%BB%D1%82%D0%B0%D0%BD%D0%B8%D1%85%D0%B0%2C_%D0%9A%D0%B8%D0%BD%D0%B5%D1%88%D0%B5%D0%BC%D1%81%D0%BA%D0%B8%D0%B9_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%2C_%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C_04.jpg"]],
+    izergil: [["https://upload.wikimedia.org/wikipedia/commons/3/35/%D0%A1%D1%82%D0%B0%D1%80%D1%83%D1%85%D0%B0_%D0%98%D0%B7%D0%B5%D1%80%D0%B3%D0%B8%D0%BB%D1%8C..png", "https://upload.wikimedia.org/wikipedia/commons/3/35/%D0%A1%D1%82%D0%B0%D1%80%D1%83%D1%85%D0%B0_%D0%98%D0%B7%D0%B5%D1%80%D0%B3%D0%B8%D0%BB%D1%8C..png", "50% 30%"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Thomas_Cole_-_Prometheus_Bound_-_Google_Art_Project.jpg/500px-Thomas_Cole_-_Prometheus_Bound_-_Google_Art_Project.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Thomas_Cole_-_Prometheus_Bound_-_Google_Art_Project.jpg/960px-Thomas_Cole_-_Prometheus_Bound_-_Google_Art_Project.jpg"]],
+    zayac: [["https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Albrecht_D%C3%BCrer_-_Hare%2C_1502_-_Google_Art_Project.jpg/500px-Albrecht_D%C3%BCrer_-_Hare%2C_1502_-_Google_Art_Project.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Albrecht_D%C3%BCrer_-_Hare%2C_1502_-_Google_Art_Project.jpg/960px-Albrecht_D%C3%BCrer_-_Hare%2C_1502_-_Google_Art_Project.jpg", "50% 42%"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Ivan_Shishkin_-_Winter.JPG/500px-Ivan_Shishkin_-_Winter.JPG", "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Ivan_Shishkin_-_Winter.JPG/960px-Ivan_Shishkin_-_Winter.JPG"]],
+    mayak: [["https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Rosa_Bonheur%2C_The_Horse_Fair%2C_1852%E2%80%9355.jpg/500px-Rosa_Bonheur%2C_The_Horse_Fair%2C_1852%E2%80%9355.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Rosa_Bonheur%2C_The_Horse_Fair%2C_1852%E2%80%9355.jpg/960px-Rosa_Bonheur%2C_The_Horse_Fair%2C_1852%E2%80%9355.jpg"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/WLA_metmuseum_Rosa_Bonheur_The_Horse_Fair_detail.jpg/500px-WLA_metmuseum_Rosa_Bonheur_The_Horse_Fair_detail.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/WLA_metmuseum_Rosa_Bonheur_The_Horse_Fair_detail.jpg/960px-WLA_metmuseum_Rosa_Bonheur_The_Horse_Fair_detail.jpg"]],
+    legkoe: [["https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Valentin_Serov_-_%D0%94%D0%B5%D0%B2%D0%BE%D1%87%D0%BA%D0%B0_%D1%81_%D0%BF%D0%B5%D1%80%D1%81%D0%B8%D0%BA%D0%B0%D0%BC%D0%B8._%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%92.%D0%A1.%D0%9C%D0%B0%D0%BC%D0%BE%D0%BD%D1%82%D0%BE%D0%B2%D0%BE%D0%B9_-_Google_Art_Project.jpg/500px-Valentin_Serov_-_%D0%94%D0%B5%D0%B2%D0%BE%D1%87%D0%BA%D0%B0_%D1%81_%D0%BF%D0%B5%D1%80%D1%81%D0%B8%D0%BA%D0%B0%D0%BC%D0%B8._%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%92.%D0%A1.%D0%9C%D0%B0%D0%BC%D0%BE%D0%BD%D1%82%D0%BE%D0%B2%D0%BE%D0%B9_-_Google_Art_Project.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Valentin_Serov_-_%D0%94%D0%B5%D0%B2%D0%BE%D1%87%D0%BA%D0%B0_%D1%81_%D0%BF%D0%B5%D1%80%D1%81%D0%B8%D0%BA%D0%B0%D0%BC%D0%B8._%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%92.%D0%A1.%D0%9C%D0%B0%D0%BC%D0%BE%D0%BD%D1%82%D0%BE%D0%B2%D0%BE%D0%B9_-_Google_Art_Project.jpg/960px-Valentin_Serov_-_%D0%94%D0%B5%D0%B2%D0%BE%D1%87%D0%BA%D0%B0_%D1%81_%D0%BF%D0%B5%D1%80%D1%81%D0%B8%D0%BA%D0%B0%D0%BC%D0%B8._%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%92.%D0%A1.%D0%9C%D0%B0%D0%BC%D0%BE%D0%BD%D1%82%D0%BE%D0%B2%D0%BE%D0%B9_-_Google_Art_Project.jpg", "50% 28%"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Serov_devochka_s_persikami.jpg/500px-Serov_devochka_s_persikami.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Serov_devochka_s_persikami.jpg/960px-Serov_devochka_s_persikami.jpg", "50% 28%"]],
+    chelkash: [["https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/%D0%98%D0%B2%D0%B0%D0%BD_%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D0%B0%D0%BD%D1%82%D0%B8%D0%BD%D0%BE%D0%B2%D0%B8%D1%87_%D0%90%D0%B9%D0%B2%D0%B0%D0%B7%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_-_%D0%A7%D0%B5%D1%80%D0%BD%D0%BE%D0%B5_%D0%BC%D0%BE%D1%80%D0%B5_%28%D0%BD%D0%B0_%D0%A7%D0%B5%D1%80%D0%BD%D0%BE%D0%BC_%D0%BC%D0%BE%D1%80%D0%B5_%D0%BD%D0%B0%D1%87%D0%B8%D0%BD%D0%B0%D0%B5%D1%82_%D1%80%D0%B0%D0%B7%D1%8B%D0%B3%D1%80%D1%8B%D0%B2%D0%B0%D1%82%D1%8C%D1%81%D1%8F_%D0%B1%D1%83%D1%80%D1%8F%29_-_Google_Art_Project.jpg/500px-thumbnail.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/%D0%98%D0%B2%D0%B0%D0%BD_%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D0%B0%D0%BD%D1%82%D0%B8%D0%BD%D0%BE%D0%B2%D0%B8%D1%87_%D0%90%D0%B9%D0%B2%D0%B0%D0%B7%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_-_%D0%A7%D0%B5%D1%80%D0%BD%D0%BE%D0%B5_%D0%BC%D0%BE%D1%80%D0%B5_%28%D0%BD%D0%B0_%D0%A7%D0%B5%D1%80%D0%BD%D0%BE%D0%BC_%D0%BC%D0%BE%D1%80%D0%B5_%D0%BD%D0%B0%D1%87%D0%B8%D0%BD%D0%B0%D0%B5%D1%82_%D1%80%D0%B0%D0%B7%D1%8B%D0%B3%D1%80%D1%8B%D0%B2%D0%B0%D1%82%D1%8C%D1%81%D1%8F_%D0%B1%D1%83%D1%80%D1%8F%29_-_Google_Art_Project.jpg/960px-thumbnail.jpg"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Aivazovsky_-_The_Black_Sea.jpg/500px-Aivazovsky_-_The_Black_Sea.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Aivazovsky_-_The_Black_Sea.jpg/960px-Aivazovsky_-_The_Black_Sea.jpg"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Ivan_Aivazovsky_-_The_Black_Sea_at_night_%281879%29.jpg/500px-Ivan_Aivazovsky_-_The_Black_Sea_at_night_%281879%29.jpg", "https://upload.wikimedia.org/wikipedia/commons/d/da/Ivan_Aivazovsky_-_The_Black_Sea_at_night_%281879%29.jpg"]],
+    gospodin: [["https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/RMS_Titanic_in_Southampton%2C_April_9th_of_1912.jpg/500px-RMS_Titanic_in_Southampton%2C_April_9th_of_1912.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/RMS_Titanic_in_Southampton%2C_April_9th_of_1912.jpg/960px-RMS_Titanic_in_Southampton%2C_April_9th_of_1912.jpg"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/RMS_Titanic_3.jpg/500px-RMS_Titanic_3.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/RMS_Titanic_3.jpg/960px-RMS_Titanic_3.jpg"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Titanic_coming_out_Southampton.jpg/500px-Titanic_coming_out_Southampton.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Titanic_coming_out_Southampton.jpg/960px-Titanic_coming_out_Southampton.jpg"]],
+    nadne: [["https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Ilya_Repin_-_Barge_Haulers_on_the_Volga_-_Google_Art_Project.jpg/500px-Ilya_Repin_-_Barge_Haulers_on_the_Volga_-_Google_Art_Project.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Ilya_Repin_-_Barge_Haulers_on_the_Volga_-_Google_Art_Project.jpg/960px-Ilya_Repin_-_Barge_Haulers_on_the_Volga_-_Google_Art_Project.jpg"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Ilia_Efimovich_Repin_%281844-1930%29_-_Volga_Boatmen_%281870-1873%29.jpg/500px-Ilia_Efimovich_Repin_%281844-1930%29_-_Volga_Boatmen_%281870-1873%29.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Ilia_Efimovich_Repin_%281844-1930%29_-_Volga_Boatmen_%281870-1873%29.jpg/960px-Ilia_Efimovich_Repin_%281844-1930%29_-_Volga_Boatmen_%281870-1873%29.jpg"]],
+    vishnya: [["https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/%D0%9A%D0%B2%D1%96%D1%82%D0%BD%D0%B5%D1%8E%D1%87%D1%8B%D1%8F_%D1%8F%D0%B1%D0%BB%D1%8B%D0%BD%D1%96._%D0%86._%D0%86._%D0%9B%D0%B5%D0%B2%D1%96%D1%82%D0%B0%D0%BD.JPG/500px-%D0%9A%D0%B2%D1%96%D1%82%D0%BD%D0%B5%D1%8E%D1%87%D1%8B%D1%8F_%D1%8F%D0%B1%D0%BB%D1%8B%D0%BD%D1%96._%D0%86._%D0%86._%D0%9B%D0%B5%D0%B2%D1%96%D1%82%D0%B0%D0%BD.JPG", "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/%D0%9A%D0%B2%D1%96%D1%82%D0%BD%D0%B5%D1%8E%D1%87%D1%8B%D1%8F_%D1%8F%D0%B1%D0%BB%D1%8B%D0%BD%D1%96._%D0%86._%D0%86._%D0%9B%D0%B5%D0%B2%D1%96%D1%82%D0%B0%D0%BD.JPG/960px-%D0%9A%D0%B2%D1%96%D1%82%D0%BD%D0%B5%D1%8E%D1%87%D1%8B%D1%8F_%D1%8F%D0%B1%D0%BB%D1%8B%D0%BD%D1%96._%D0%86._%D0%86._%D0%9B%D0%B5%D0%B2%D1%96%D1%82%D0%B0%D0%BD.JPG"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/The_Cherry_Orchard_MAT.jpg/500px-The_Cherry_Orchard_MAT.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/The_Cherry_Orchard_MAT.jpg/960px-The_Cherry_Orchard_MAT.jpg"]],
+  };
+  function art(w, variant, big) {
+    var list = PHOTO[w.i];
+    if (!list) return '';
+    var p = list[(variant || 0) % list.length];
+    return '<img class="art" src="' + (big ? p[1] : p[0]) + '" alt="' + e(w.t) + ' — иллюстрация"' +
+      (p[2] ? ' style="object-position:' + p[2] + '"' : '') + ' loading="lazy" decoding="async">';
   }
-  return d + ' L320 200 Z';
-}
-var SCENES = {
-  steppe: function (r) {
-    var d = '<path class="far" d="' + ridge(r, 104, 9, 3) + '"/><path class="mid" d="' + ridge(r, 126, 12, 4) + '"/>' +
-      '<path class="near" d="' + ridge(r, 158, 13, 5) + '"/>', i, x, y;
-    for (i = 0; i < 30; i++) {
-      x = r() * 320; y = 168 + r() * 30;
-      d += '<path class="thin" d="M' + x.toFixed(0) + ' ' + y.toFixed(0) + 'l' + (r() * 5 - 2.5).toFixed(0) + ' -7"/>';
-    }
-    return d;
-  },
-  sea: function (r) {
-    var d = '<path class="far" d="' + ridge(r, 98, 7, 4) + '"/><rect class="near" y="128" width="320" height="72"/>', i, y;
-    for (i = 0; i < 4; i++) {
-      y = 140 + i * 15;
-      d += '<path class="wave" d="M0 ' + y + ' q16 -4 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0"/>';
-    }
-    return d;
-  },
-  forest: function (r) {
-    var d = '<path class="far" d="' + ridge(r, 100, 8, 4) + '"/><path class="mid" d="' + ridge(r, 124, 10, 4) + '"/>' +
-      '<rect class="near" y="178" width="320" height="22"/>', i, x, y, h, w;
-    for (i = 0; i < 9; i++) {
-      x = 4 + i * 36 + r() * 12; y = 184; h = 44 + r() * 40; w = h * .22;
-      d += '<path class="near" d="M' + x.toFixed(0) + ' ' + y + 'l' + w.toFixed(0) + ' ' + (-h * .5).toFixed(0) +
-        'l' + w.toFixed(0) + ' ' + (h * .5).toFixed(0) + 'zM' + (x - w * .5).toFixed(0) + ' ' + (y - h * .22).toFixed(0) +
-        'l' + (w * 1.5).toFixed(0) + ' ' + (-h * .42).toFixed(0) + 'l' + (w * 1.5).toFixed(0) + ' ' + (h * .42).toFixed(0) + 'z"/>';
-    }
-    return d;
-  },
-  garden: function (r) {
-    var d = '<path class="far" d="' + ridge(r, 108, 8, 3) + '"/><path class="mid" d="' + ridge(r, 140, 6, 4) + '"/>' +
-      '<rect class="near" y="176" width="320" height="24"/>' +
-      '<path class="paper" opacity=".3" d="M118 200 L148 146 L172 146 L212 200 Z"/>', i, x;
-    for (i = 0; i < 7; i++) {
-      x = 8 + i * 46 + r() * 14;
-      d += '<path class="thin" d="M' + x.toFixed(0) + ' 176q' + (r() * 8 - 4).toFixed(0) + ' -12 ' + (r() * 10 - 5).toFixed(0) + ' -20"/>';
-    }
-    return d;
-  },
-  room: function (r) {
-    var d = '<rect class="far" width="320" height="200"/>' +
-      '<rect class="paper" x="48" y="24" width="136" height="114"/>' +
-      '<path class="line" d="M116 24v114M48 81h136"/>' +
-      '<path class="paper" opacity=".16" d="M186 138 L320 90 L320 200 L150 200 Z"/>' +
-      '<rect class="near" y="170" width="320" height="30"/>', i;
-    for (i = 0; i < 5; i++) d += '<path class="thin" d="M' + (204 + i * 22) + ' 200v-' + (18 + r() * 26).toFixed(0) + '"/>';
-    return d;
-  },
-  road: function (r) {
-    var d = '<path class="far" d="' + ridge(r, 108, 8, 3) + '"/><path class="mid" d="' + ridge(r, 132, 9, 4) + '"/>' +
-      '<rect class="near" y="152" width="320" height="48"/>' +
-      '<path class="paper" opacity=".26" d="M0 200 L138 152 L182 152 L320 200 Z"/>', i, x;
-    for (i = 0; i < 4; i++) {
-      x = 24 + i * 78 + r() * 10;
-      d += '<path class="thin" d="M' + x.toFixed(0) + ' 176v-' + (14 + r() * 12).toFixed(0) + '"/>';
-    }
-    return d;
-  },
-  city: function (r) {
-    var d = '<path class="far" d="' + ridge(r, 102, 5, 3) + '"/>', x = -6, w, h, j;
-    while (x < 320) {
-      w = 20 + r() * 30; h = 30 + r() * 56;
-      d += '<rect class="mid" x="' + x.toFixed(0) + '" y="' + (152 - h).toFixed(0) + '" width="' + w.toFixed(0) + '" height="' + h.toFixed(0) + '"/>';
-      for (j = 0; j < 4; j++) if (r() > .45) {
-        d += '<rect class="paper" opacity=".45" x="' + (x + 4 + r() * (w - 9)).toFixed(0) + '" y="' + (158 - h + r() * h).toFixed(0) + '" width="3" height="4"/>';
-      }
-      x += w + 5;
-    }
-    return d + '<rect class="near" y="152" width="320" height="48"/>';
-  },
-  snow: function (r) {
-    var d = '<path class="far" d="' + ridge(r, 104, 7, 4) + '"/>' +
-      '<rect class="paper" opacity=".5" y="142" width="320" height="58"/>' +
-      '<path class="mid" d="M0 160 q40 -12 80 0 t80 0 t80 0 t80 0 v40 H0z"/>', i, x, y, h;
-    for (i = 0; i < 3; i++) {
-      x = 58 + i * 96 + r() * 20; y = 196; h = 46 + r() * 26;
-      d += '<path class="thin" d="M' + x.toFixed(0) + ' ' + y + 'v-' + h.toFixed(0) + 'M' + x.toFixed(0) + ' ' + (y - h * .6).toFixed(0) +
-        'l-12 -12M' + x.toFixed(0) + ' ' + (y - h * .5).toFixed(0) + 'l13 -13M' + x.toFixed(0) + ' ' + (y - h * .85).toFixed(0) + 'l10 -10"/>';
-    }
-    for (i = 0; i < 16; i++) {
-      d += '<circle class="paper" opacity=".7" cx="' + (r() * 320).toFixed(0) + '" cy="' + (r() * 130).toFixed(0) + '" r="' + (1 + r()).toFixed(1) + '"/>';
-    }
-    return d;
-  }
-};
-var OBJ = {};
-OBJ.lilac = function (r) {
-  var d = '', i, x, pts = [];
-  for (i = 0; i < 3; i++) {
-    x = 100 + i * 58;
-    var tx = x + (r() * 16 - 8), ty = 116 - i * 4 - r() * 8;
-    d += '<path class="line" d="M' + x + ' 184 q' + (tx - x).toFixed(0) + ' -34 ' + (tx - x).toFixed(0) + ' ' + (ty - 184).toFixed(0) + '"/>';
-    pts.push([tx, ty]);
-  }
-  var offs = [[0, 0], [-8, -6], [8, -6], [-5, 6], [6, 7], [0, -12]];
-  pts.forEach(function (p) {
-    offs.forEach(function (o) {
-      d += '<circle class="acc" cx="' + (p[0] + o[0]).toFixed(0) + '" cy="' + (p[1] + o[1]).toFixed(0) + '" r="' + (2.6 + r() * 1.8).toFixed(1) + '"/>';
-    });
-  });
-  return d;
-};
-OBJ.beads = function (r) {
-  var d = '<path class="accl" d="M96 82 q64 92 128 0"/>', i, t;
-  for (i = 0; i < 9; i++) {
-    t = i / 8;
-    d += '<circle class="acc" cx="' + (96 + 128 * t).toFixed(0) + '" cy="' + (82 + 92 * Math.sin(Math.PI * t)).toFixed(0) + '" r="' + (2.4 + r() * 2).toFixed(1) + '"/>';
-  }
-  return d + '<circle class="near" cx="160" cy="178" r="4"/>';
-};
-OBJ.boat = function (r) {
-  return '<path class="line" d="M104 150 h112 l-16 22 h-80 z"/>' +
-    '<path class="near" d="M158 150V80l52 40z"/><path class="thin" d="M158 80v70"/>' +
-    '<path class="accl" d="M120 184 q14 6 28 0 t28 0 t28 0"/>';
-};
-OBJ.arch = function (r) {
-  return '<path class="near" d="M112 186V96a48 48 0 0 1 96 0v90h-16V96a32 32 0 0 0-64 0v90z"/>' +
-    '<path class="paper" opacity=".3" d="M144 186v-88a16 16 0 0 1 32 0v88z"/>';
-};
-OBJ.gift = function (r) {
-  return '<rect class="near" x="120" y="120" width="80" height="60" rx="2"/>' +
-    '<rect class="acc" x="154" y="120" width="12" height="60"/>' +
-    '<rect class="acc" x="120" y="140" width="80" height="10"/>' +
-    '<path class="accl" d="M160 118q-22-24-32-10t18 12M160 118q22-24 32-10t-18 12"/>';
-};
-OBJ.chain = function (r) {
-  var d = '', i, y = 168, x;
-  for (i = 0; i < 4; i++) {
-    x = 96 + i * 34;
-    d += '<ellipse class="line" cx="' + x + '" cy="' + (y - i * 8) + '" rx="15" ry="10" transform="rotate(' + (i * 12 - 18) + ' ' + x + ' ' + (y - i * 8) + ')"/>';
-  }
-  return d;
-};
-OBJ.tower = function (r) {
-  return '<path class="near" d="M142 186V92h36v94z"/><path class="near" d="M132 92l28-34 28 34z"/>' +
-    '<path class="accl" d="M160 58V34l16 8-16 8"/>' +
-    '<path class="paper" opacity=".5" d="M152 112h4v12h-4zM164 132h4v14h-4zM152 154h4v12h-4z"/>';
-};
-OBJ.lamp = function (r) {
-  return '<circle class="soft" cx="160" cy="108" r="30"/>' +
-    '<circle class="acc" cx="160" cy="108" r="10"/>' +
-    '<path class="line" d="M160 118v58M140 182h40M146 172h28"/>' +
-    '<path class="thin" d="M151 104h18M160 96v-8"/>';
-};
-OBJ.piano = function (r) {
-  var d = '<rect class="near" x="72" y="126" width="176" height="46" rx="2"/>' +
-    '<rect class="paper" opacity=".85" x="80" y="138" width="160" height="24"/>', i;
-  for (i = 1; i < 14; i++) d += '<path class="thin" d="M' + (80 + i * 11.4).toFixed(0) + ' 138v24"/>';
-  for (i = 0; i < 8; i++) d += '<rect class="near" x="' + (86 + i * 22) + '" y="138" width="4" height="14"/>';
-  return d + '<path class="acc" d="M96 126V96h18v30M186 126V96h18v30"/>';
-};
-OBJ.fortress = function (r) {
-  var d = '<path class="near" d="M84 186v-50h24v-10h18v10h18v-10h18v10h18v-10h18v10h24v50z"/>' +
-    '<path class="near" d="M216 186v-74h34v74z"/><path class="near" d="M208 112l25-26 25 26z"/>' +
-    '<path class="accl" d="M250 86V62l16 8-16 8"/>' +
-    '<rect class="paper" opacity=".45" x="228" y="124" width="10" height="14" rx="5"/>';
-  return d;
-};
-OBJ.swords = function (r) {
-  return '<path class="line" d="M104 74l112 104M216 74L104 178"/>' +
-    '<path class="acc" d="M96 66l16 16-10 10-16-16zM224 66l-16 16 10 10 16-16z"/>' +
-    '<path class="accl" d="M112 170l-14 14M208 170l14 14"/>';
-};
-OBJ.lights = function (r) {
-  var d = '', i, x, y;
-  for (i = 0; i < 7; i++) {
-    x = 70 + i * 30 + r() * 10; y = 120 + r() * 30;
-    d += '<circle class="soft" cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="9"/>' +
-      '<circle class="acc" cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="2.4"/>';
-  }
-  return d + '<path class="accl" d="M60 170 q100 10 200 0"/>';
-};
-OBJ.kennel = function (r) {
-  return '<path class="near" d="M120 182v-50h80v50z"/><path class="near" d="M108 132l52-30 52 30z"/>' +
-    '<path class="paper" opacity=".6" d="M146 182v-32a14 14 0 0 1 28 0v32z"/>' +
-    '<path class="thin" d="M210 186q14 -4 24 -14M96 186q-12 -4 -20 -12"/>';
-};
-OBJ.bench = function (r) {
-  return '<path class="near" d="M96 152h128v9H96zM104 138h112v7H104zM110 161v24M206 161v24"/>' +
-    '<path class="thin" d="M150 138v-18M172 138V116M194 138v-18"/>';
-};
-OBJ.stove = function (r) {
-  return '<rect class="near" x="126" y="104" width="68" height="82" rx="3"/>' +
-    '<rect class="acc" x="142" y="126" width="36" height="26" rx="2"/>' +
-    '<circle class="soft" cx="160" cy="139" r="30"/>' +
-    '<path class="line" d="M160 104V84M150 84h20"/>';
-};
-OBJ.heart = function (r) {
-  return '<path class="acc" d="M160 176c-40-26-62-48-62-72a30 30 0 0 1 54-18 30 30 0 0 1 54 18c0 24-22 46-46 72z"/>' +
-    '<path class="paper" opacity=".35" d="M160 150c-18-12-28-22-28-34a12 12 0 0 1 22-7 12 12 0 0 1 22 7c0 12-10 22-16 34z"/>';
-};
-OBJ.tracks = function (r) {
-  var d = '', i, x = 110, y = 176;
-  for (i = 0; i < 6; i++) {
-    d += '<ellipse class="near" opacity=".5" cx="' + x + '" cy="' + y + '" rx="3.4" ry="4.6"/>' +
-      '<circle class="near" opacity=".5" cx="' + (x - 5) + '" cy="' + (y - 7) + '" r="1.8"/>' +
-      '<circle class="near" opacity=".5" cx="' + (x + 5) + '" cy="' + (y - 7) + '" r="1.8"/>';
-    x += 20 + r() * 8; y -= 12 + r() * 6;
-  }
-  return d;
-};
-OBJ.beacon = function (r) {
-  return '<path class="near" d="M146 186l8-84h12l8 84z"/>' +
-    '<rect class="near" x="146" y="88" width="28" height="16" rx="2"/>' +
-    '<path class="soft" d="M160 88l-96-26v40zM160 88l96-26v40z"/>' +
-    '<path class="acc" d="M154 94h12v6h-12z"/>' +
-    '<path class="accl" d="M120 182q40 8 80 0"/>';
-};
-OBJ.birch = function (r) {
-  return '<path class="near" d="M126 186V78M186 186V96"/>' +
-    '<path class="paper" opacity=".85" d="M121 186V78h10v108zM181 186V96h10v90z"/>' +
-    '<path class="thin" d="M121 108h10M121 126h10M121 148h10M181 118h10M181 138h10M181 158h10"/>' +
-    '<path class="thin" d="M131 96l16 -12M131 118l14 -10M191 112l14 -10"/>';
-};
-OBJ.liner = function (r) {
-  return '<path class="near" d="M60 148h200l-26 28H86z"/>' +
-    '<rect class="near" x="104" y="118" width="112" height="30"/>' +
-    '<path class="near" d="M124 118V98h16v20M156 118V90h18v28M190 118V102h16v16"/>' +
-    '<path class="accl" d="M52 184q22 8 44 0t44 0 44 0 44 0 40 0"/>';
-};
-OBJ.bunks = function (r) {
-  return '<path class="near" d="M92 104h140v8H92zM92 150h140v8H92zM100 86v70M224 86v70"/>' +
-    '<rect class="paper" opacity=".55" x="104" y="94" width="28" height="10" rx="4"/>' +
-    '<rect class="paper" opacity=".55" x="180" y="94" width="28" height="10" rx="4"/>' +
-    '<rect class="paper" opacity=".55" x="104" y="140" width="28" height="10" rx="4"/>' +
-    '<path class="thin" d="M160 158v28"/>';
-};
-OBJ.blossom = function (r) {
-  var d = '<path class="line" d="M84 186q22-40 52-62t58-24"/>', i, x, y;
-  for (i = 0; i < 12; i++) {
-    x = 90 + r() * 150; y = 100 + r() * 50;
-    d += '<circle class="acc" opacity="' + (.35 + r() * .45).toFixed(2) + '" cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + (3 + r() * 3).toFixed(1) + '"/>';
-  }
-  return d;
-};
-OBJ.hut = function (r) {
-  return '<path class="near" d="M120 184v-42h80v42z"/><path class="near" d="M108 142l52-34 52 34z"/>' +
-    '<rect class="acc" x="150" y="152" width="16" height="16"/>' +
-    '<path class="thin" d="M206 184q14-6 24-18"/>';
-};
-OBJ.reeds = function (r) {
-  var d = '', i, x;
-  for (i = 0; i < 7; i++) {
-    x = 84 + i * 24 + r() * 8;
-    d += '<path class="thin" d="M' + x.toFixed(0) + ' 186q' + (r() * 14 - 7).toFixed(0) + ' -50 ' + (r() * 10 - 5).toFixed(0) + ' -74"/>' +
-      '<rect class="near" x="' + (x - 2).toFixed(0) + '" y="' + (104 + r() * 12).toFixed(0) + '" width="4" height="12" rx="2"/>';
-  }
-  return d;
-};
-OBJ.ruins = function (r) {
-  return '<path class="near" d="M92 186v-56h12v10h14v-10h12v10h14v-10h12v56z"/>' +
-    '<path class="near" d="M186 186v-38h10v8h12v-8h10v38z"/>' +
-    '<path class="thin" d="M120 150l6 14M204 166l4 8"/>';
-};
-OBJ.truck = function (r) {
-  return '<path class="near" d="M86 168v-40h104v40z"/>' +
-    '<path class="near" d="M190 168v-30h34l16 18v12z"/>' +
-    '<path class="paper" opacity=".5" d="M196 142h22l10 11h-32z"/>' +
-    '<circle class="near" cx="118" cy="172" r="9"/><circle class="near" cx="216" cy="172" r="9"/>' +
-    '<circle class="paper" cx="118" cy="172" r="3.4"/><circle class="paper" cx="216" cy="172" r="3.4"/>' +
-    '<path class="thin" d="M86 138h104"/>';
-};
-function art(w, variant, big) {
-  var cfg = ART_CFG[w.i] || ['steppe', ''];
-  var r = rng(h32(w.i) + (variant || 0) * 7919 + 13);
-  var W = 320, H = 200, o = '';
-  var sx = r() < .5 ? 44 + r() * 42 : 234 + r() * 42, sy = 52 + r() * 26, sr = 14 + r() * 9;
-  o += '<rect class="bg" width="320" height="200"/>';
-  o += '<circle class="ring" cx="' + sx.toFixed(0) + '" cy="' + sy.toFixed(0) + '" r="' + (sr + 9).toFixed(0) + '"/>';
-  o += '<circle class="sun" cx="' + sx.toFixed(0) + '" cy="' + sy.toFixed(0) + '" r="' + sr.toFixed(0) + '"/>';
-  o += SCENES[cfg[0]](r);
-  if (cfg[1] && OBJ[cfg[1]]) o += OBJ[cfg[1]](r);
-  if (big) o += '<rect class="grain" width="320" height="200" filter="url(#grain)"/>';
-  return '<svg class="art" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' + o + '</svg>';
-}
 
   var LIB = [], IDX = {}, RZ = {};
   W.forEach(function (w) { LIB.push(w); IDX[w.i] = w; });
